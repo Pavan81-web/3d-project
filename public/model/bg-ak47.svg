@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Base: dark gunmetal -->
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0c0e"/>
+      <stop offset="0.62" stop-color="#16181b"/>
+      <stop offset="0.68" stop-color="#1c1b1a"/>
+      <stop offset="1" stop-color="#070708"/>
+    </linearGradient>
+
+    <!-- Warm walnut/amber glow behind the rifle (matches wooden furniture) -->
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#c9875a" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#8a4f2c" stop-opacity="0.28"/>
+      <stop offset="0.7" stop-color="#3a2216" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Floor spotlight pool -->
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9a079" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#7a4a2e" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top spotlight cone -->
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d2b4" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#f3d2b4" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Vignette -->
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.85"/>
+    </radialGradient>
+
+    <!-- Steel accent line gradient -->
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9aa3ad" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c7ccd2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9aa3ad" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Subtle hex mesh on the wall -->
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97 M0 113 L0 81 L28 64"
+            fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="hexFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.65" stop-color="#fff" stop-opacity="0.2"/>
+    </linearGradient>
+    <mask id="hexMask"><rect width="1920" height="730" fill="url(#hexFade)"/></mask>
+
+    <!-- Floor perspective grid fade -->
+    <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="floorMask"><rect y="730" width="1920" height="350" fill="url(#floorFade)"/></mask>
+
+    <!-- Grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+
+  <!-- Base -->
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+
+  <!-- Wall texture -->
+  <rect width="1920" height="730" fill="url(#hex)" mask="url(#hexMask)"/>
+
+  <!-- Overhead spotlight cone -->
+  <polygon points="860,0 1060,0 1500,730 420,730" fill="url(#cone)" filter="url(#soft)"/>
+
+  <!-- Warm glow behind rifle -->
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- Side tactical panels -->
+  <g fill="#0e0f11" stroke="#2a2d31" stroke-width="2">
+    <polygon points="0,120 230,180 230,640 0,730"/>
+    <polygon points="1920,120 1690,180 1690,640 1920,730"/>
+  </g>
+  <g stroke="#c9875a" stroke-width="3" stroke-opacity="0.7" filter="url(#blur)">
+    <line x1="232" y1="200" x2="232" y2="620"/>
+    <line x1="1688" y1="200" x2="1688" y2="620"/>
+  </g>
+  <g stroke="#e0a77c" stroke-width="2" stroke-opacity="0.9">
+    <line x1="232" y1="200" x2="232" y2="620"/>
+    <line x1="1688" y1="200" x2="1688" y2="620"/>
+  </g>
+
+  <!-- Horizon / wall-floor edge -->
+  <rect y="728" width="1920" height="3" fill="url(#steel)"/>
+
+  <!-- Floor perspective grid -->
+  <g stroke="#8c939b" stroke-opacity="0.25" stroke-width="1" mask="url(#floorMask)">
+    <line x1="960" y1="730" x2="-1400" y2="1080"/>
+    <line x1="960" y1="730" x2="-700" y2="1080"/>
+    <line x1="960" y1="730" x2="-100" y2="1080"/>
+    <line x1="960" y1="730" x2="420" y2="1080"/>
+    <line x1="960" y1="730" x2="960" y2="1080"/>
+    <line x1="960" y1="730" x2="1500" y2="1080"/>
+    <line x1="960" y1="730" x2="2020" y2="1080"/>
+    <line x1="960" y1="730" x2="2620" y2="1080"/>
+    <line x1="960" y1="730" x2="3320" y2="1080"/>
+    <line x1="0" y1="760" x2="1920" y2="760"/>
+    <line x1="0" y1="805" x2="1920" y2="805"/>
+    <line x1="0" y1="870" x2="1920" y2="870"/>
+    <line x1="0" y1="960" x2="1920" y2="960"/>
+  </g>
+
+  <!-- Spotlight pool on floor -->
+  <ellipse cx="960" cy="800" rx="620" ry="110" fill="url(#pool)"/>
+
+  <!-- Faint stencil text -->
+
+  <!-- Grain + vignette -->
+  <rect width="1920" height="1080" filter="url(#grain)"/>
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>
